@@ -1,8 +1,8 @@
 === HDWebmobile Checkout Delivery Scheduler ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, delivery date, time slot, checkout, delivery scheduling
-Requires at least: 6.9
+Tags: delivery date, delivery time, order delivery, shipping schedule, checkout delivery
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.2
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let customers pick a delivery date and time slot at checkout. Supports both the classic and block-based Checkout.
+Let customers choose a preferred delivery date and time slot on both Block and Classic Checkout, with custom blackout dates and lead-time rules.
 
 == Description ==
 
@@ -27,7 +27,7 @@ The plugin registers its fields using WooCommerce's own native Checkout Fields A
 * Every submitted value is re-validated on the server against the live availability rules, so a tampered or stale value can never be saved
 * Works for guests and logged-in shoppers alike
 
-= Limitations (please read before installing) =
+= Scope & Limitations =
 * No per-slot capacity limits — every time slot is offered on every valid date regardless of how many orders have already picked it; there's no "this slot is full" cutoff in this version
 * Time slots are a fixed global list, not date-specific — the same slots are offered for every valid date; slots that vary by day of week aren't supported
 
@@ -35,13 +35,27 @@ The plugin registers its fields using WooCommerce's own native Checkout Fields A
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-checkout-delivery-scheduler/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-checkout-delivery-scheduler/) first so it can be fixed.
 
 = Need help with your store? =
-This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-checkout-delivery-scheduler` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Go to **WooCommerce > HDWebmobile > Checkout Delivery Scheduler** to configure lead time, blocked weekdays, blackout dates, and time slots.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. On the block-based Checkout it uses WooCommerce's own Checkout Fields API. On the classic checkout it uses the classic hooks. Both save to the same order data.
+
+= Will it work with my theme? =
+It extends WooCommerce's own cart and checkout, so it follows your theme's styling on both classic and block themes.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
