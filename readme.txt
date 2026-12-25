@@ -1,16 +1,16 @@
-=== HDWebmobile Checkout Delivery Scheduler ===
+=== Delivery Date & Time Slots for WooCommerce – HDWebmobile ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
 Tags: delivery date, delivery time, order delivery, shipping schedule, checkout delivery
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let customers choose a preferred delivery date and time slot on both Block and Classic Checkout, with custom blackout dates and lead-time rules.
+Let customers choose a delivery date and time slot at checkout, with blocked days, holidays and lead time. Block and Classic checkout.
 
 == Description ==
 
@@ -79,6 +79,9 @@ The selected date and time slot appear automatically on the order confirmation p
 3. The chosen delivery date and time slot shown on the admin Edit Order screen.
 
 == Changelog ==
+
+= 1.0.6 =
+* Clearer plugin name and short description. No functional changes.
 
 = 1.0.5 =
 * New: an optional "Look up on WordPress.org" button on the WooCommerce > HDWebmobile page. When an administrator turns it on, newly released HDWebmobile plugins can be installed from that page. It is off by default; see External services in this readme.
