@@ -4,7 +4,7 @@
  * Plugin Name: Delivery Date & Time Slots for WooCommerce – HDWebmobile
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-checkout-delivery-scheduler/
  * Description: Lets customers pick a delivery date and time slot at checkout, with blocked weekdays and blackout dates. Supports both the classic and block-based Checkout.
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDDTS_VERSION', '1.0.7');
+define('HDDTS_VERSION', '1.0.8');
 define('HDDTS_PLUGIN_FILE', __FILE__);
 define('HDDTS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDDTS_PLUGIN_URL', plugin_dir_url(__FILE__));

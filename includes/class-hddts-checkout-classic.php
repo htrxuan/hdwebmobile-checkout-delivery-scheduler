@@ -39,6 +39,10 @@ class HDDTS_Checkout_Classic
 
     public function render_fields($checkout)
     {
+        if (!HDDTS_Availability::cart_needs_delivery()) {
+            return;
+        }
+
         $dates = HDDTS_Availability::get_valid_dates();
         $slots = HDDTS_Availability::get_time_slots();
 
@@ -78,6 +82,10 @@ class HDDTS_Checkout_Classic
 
     public function validate_fields()
     {
+        if (!HDDTS_Availability::cart_needs_delivery()) {
+            return;
+        }
+
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce's own checkout nonce is verified upstream by WC_Checkout::process_checkout() before this action fires.
         $date = isset($_POST[HDDTS_Checkout_Blocks::DATE_FIELD_ID]) ? sanitize_text_field(wp_unslash($_POST[HDDTS_Checkout_Blocks::DATE_FIELD_ID])) : '';
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce's own checkout nonce is verified upstream by WC_Checkout::process_checkout() before this action fires.
@@ -94,6 +102,10 @@ class HDDTS_Checkout_Classic
 
     public function save_fields($order_id)
     {
+        if (!HDDTS_Availability::cart_needs_delivery()) {
+            return;
+        }
+
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce's own checkout nonce is verified upstream by WC_Checkout::process_checkout() before this action fires.
         $date = isset($_POST[HDDTS_Checkout_Blocks::DATE_FIELD_ID]) ? sanitize_text_field(wp_unslash($_POST[HDDTS_Checkout_Blocks::DATE_FIELD_ID])) : '';
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce's own checkout nonce is verified upstream by WC_Checkout::process_checkout() before this action fires.

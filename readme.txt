@@ -5,7 +5,7 @@ Tags: delivery date, delivery time, order delivery, shipping schedule, checkout 
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -80,6 +80,9 @@ The selected date and time slot appear automatically on the order confirmation p
 
 == Changelog ==
 
+= 1.0.8 =
+* Fixed: a delivery date and time slot are no longer asked for when the cart holds only virtual products (on the checkout block this needs WooCommerce 9.9 or later).
+
 = 1.0.7 =
 * The plugin's settings screen now links to a paid setup service, and can ask once for a WordPress.org review after the plugin has been used successfully. The request can be dismissed for good.
 
@@ -105,3 +108,8 @@ The selected date and time slot appear automatically on the order confirmation p
 
 = 1.0.0 =
 * Initial release: blocked weekdays, blackout dates, configurable lead time, support for both classic and block-based Checkout, server-side validation of every submission.
+
+== Upgrade Notice ==
+
+= 1.0.8 =
+Fixed: a delivery date and time slot are no longer asked for when the cart holds only virtual products (on the checkout block this needs WooCommerce 9.9 or later).

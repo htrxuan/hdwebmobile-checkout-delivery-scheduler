@@ -80,6 +80,26 @@ class HDDTS_Availability
         return $slots;
     }
 
+    /**
+     * Whether anything in the cart is physically delivered. Looks at the products themselves:
+     * WC_Cart::needs_shipping() is also false when a store has no shipping methods set up.
+     */
+    public static function cart_needs_delivery()
+    {
+        $needs = false;
+
+        if (function_exists('WC') && WC()->cart) {
+            foreach (WC()->cart->get_cart() as $cart_item) {
+                if (!empty($cart_item['data']) && $cart_item['data']->needs_shipping()) {
+                    $needs = true;
+                    break;
+                }
+            }
+        }
+
+        return (bool) apply_filters('hddts_cart_needs_delivery', $needs);
+    }
+
     public static function is_valid_date($date_string)
     {
         foreach (self::get_valid_dates() as $date) {

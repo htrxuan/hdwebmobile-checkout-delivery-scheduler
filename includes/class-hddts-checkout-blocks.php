@@ -35,6 +35,59 @@ class HDDTS_Checkout_Blocks
     private function __construct()
     {
         add_action('init', array($this, 'register_fields'));
+
+        if (did_action('woocommerce_blocks_loaded')) {
+            $this->register_cart_data();
+        } else {
+            add_action('woocommerce_blocks_loaded', array($this, 'register_cart_data'));
+        }
+    }
+
+    /** Tells the checkout block whether the cart has anything to deliver. */
+    public function register_cart_data()
+    {
+        if (!function_exists('woocommerce_store_api_register_endpoint_data')) {
+            return;
+        }
+
+        woocommerce_store_api_register_endpoint_data(array(
+            'endpoint'        => 'cart',
+            'namespace'       => 'hddts',
+            'data_callback'   => static function () {
+                return array('needs_delivery' => HDDTS_Availability::cart_needs_delivery());
+            },
+            'schema_callback' => static function () {
+                return array(
+                    'needs_delivery' => array(
+                        'description' => __('Whether the cart has items to deliver.', 'hdwebmobile-checkout-delivery-scheduler'),
+                        'type'        => 'boolean',
+                        'context'     => array('view', 'edit'),
+                        'readonly'    => true,
+                    ),
+                );
+            },
+            'schema_type'     => ARRAY_A,
+        ));
+    }
+
+    /** A checkout field rule that matches when the cart does, or does not, need delivery. */
+    private static function when_delivery_is($needed)
+    {
+        return array(
+            'cart' => array(
+                'properties' => array(
+                    'extensions' => array(
+                        'properties' => array(
+                            'hddts' => array(
+                                'properties' => array('needs_delivery' => array('const' => $needed)),
+                                'required'   => array('needs_delivery'),
+                            ),
+                        ),
+                        'required'   => array('hddts'),
+                    ),
+                ),
+            ),
+        );
     }
 
     public function register_fields()
@@ -55,23 +108,28 @@ class HDDTS_Checkout_Blocks
             return;
         }
 
-        woocommerce_register_additional_checkout_field(array(
+        // Conditional fields arrived in WooCommerce 9.9; older versions always ask.
+        $conditional = defined('WC_VERSION') && version_compare(WC_VERSION, '9.9', '>=');
+        $required    = $conditional ? self::when_delivery_is(true) : true;
+        $visibility  = $conditional ? array('hidden' => self::when_delivery_is(false)) : array();
+
+        woocommerce_register_additional_checkout_field($visibility + array(
             'id'                => self::DATE_FIELD_ID,
             'label'             => $options['date_field_label'],
             'location'          => 'order',
             'type'              => 'select',
-            'required'          => true,
+            'required'          => $required,
             'options'           => $dates,
             'sanitize_callback' => 'sanitize_text_field',
             'validate_callback' => array($this, 'validate_date'),
         ));
 
-        woocommerce_register_additional_checkout_field(array(
+        woocommerce_register_additional_checkout_field($visibility + array(
             'id'                => self::SLOT_FIELD_ID,
             'label'             => $options['slot_field_label'],
             'location'          => 'order',
             'type'              => 'select',
-            'required'          => true,
+            'required'          => $required,
             'options'           => $slots,
             'sanitize_callback' => 'sanitize_text_field',
             'validate_callback' => array($this, 'validate_slot'),
