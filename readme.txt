@@ -5,7 +5,7 @@ Tags: delivery date, delivery time, order delivery, shipping schedule, checkout 
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -79,6 +79,9 @@ The selected date and time slot appear automatically on the order confirmation p
 3. The chosen delivery date and time slot shown on the admin Edit Order screen.
 
 == Changelog ==
+
+= 1.0.7 =
+* The plugin's settings screen now links to a paid setup service, and can ask once for a WordPress.org review after the plugin has been used successfully. The request can be dismissed for good.
 
 = 1.0.6 =
 * Clearer plugin name and short description. No functional changes.

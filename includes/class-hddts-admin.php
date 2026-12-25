@@ -23,6 +23,7 @@ class HDDTS_Admin
     {
         require_once HDDTS_PLUGIN_DIR . 'includes/class-hddts-hub.php';
         add_filter('hdwebmobile_hub_tabs', array($this, 'register_hub_tabs'));
+        add_action('admin_post_hddts_dismiss_review', array($this, 'dismiss_review_request'));
         add_action('admin_init', array($this, 'page_init'));
     }
 
@@ -36,8 +37,52 @@ class HDDTS_Admin
         return $tabs;
     }
 
+    /**
+     * Shown only inside this plugin's own panel, only after it has done its job at least once,
+     * and never again once dismissed.
+     */
+    private function render_review_request()
+    {
+        if (!get_option('hddts_first_success') || get_option('hddts_review_dismissed') || !current_user_can('manage_woocommerce')) {
+            return;
+        }
+        $dismiss = wp_nonce_url(admin_url('admin-post.php?action=hddts_dismiss_review'), 'hddts_dismiss_review');
+        ?>
+        <div class="notice notice-info inline">
+            <p><?php esc_html_e('A customer has ordered with a delivery date. If Checkout Delivery Scheduler is useful to you, an honest review on WordPress.org helps other shop owners decide.', 'hdwebmobile-checkout-delivery-scheduler'); ?></p>
+            <p>
+                <a class="button button-primary" href="https://wordpress.org/support/plugin/hdwebmobile-checkout-delivery-scheduler/reviews/#new-post" target="_blank" rel="noopener"><?php esc_html_e('Write a review', 'hdwebmobile-checkout-delivery-scheduler'); ?></a>
+                <a class="button" href="<?php echo esc_url($dismiss); ?>"><?php esc_html_e("Don't show this again", 'hdwebmobile-checkout-delivery-scheduler'); ?></a>
+            </p>
+        </div>
+        <?php
+    }
+
+    private function render_setup_help()
+    {
+        ?>
+        <p class="description">
+            <?php esc_html_e('Need help setting this up?', 'hdwebmobile-checkout-delivery-scheduler'); ?>
+            <a href="https://hdwebmobile.com/pricing/" target="_blank" rel="noopener"><?php esc_html_e('Paid setup service from the plugin author', 'hdwebmobile-checkout-delivery-scheduler'); ?></a>
+        </p>
+        <?php
+    }
+
+    public function dismiss_review_request()
+    {
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(esc_html__('You are not allowed to do that.', 'hdwebmobile-checkout-delivery-scheduler'), 403);
+        }
+        check_admin_referer('hddts_dismiss_review');
+        update_option('hddts_review_dismissed', 1, false);
+        wp_safe_redirect(admin_url('admin.php?page=hdwebmobile&view=checkout-delivery-scheduler'));
+        exit;
+    }
+
     public function render_settings_page()
     {
+        $this->render_review_request();
+        $this->render_setup_help();
         ?>
         <p><?php esc_html_e('Let customers pick a delivery date and time slot at checkout. Supports both the classic and block-based Checkout.', 'hdwebmobile-checkout-delivery-scheduler'); ?></p>
         <form method="post" action="options.php">

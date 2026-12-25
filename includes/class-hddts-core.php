@@ -54,6 +54,16 @@ final class HDDTS_Core
         if (!empty($options['enabled'])) {
             HDDTS_Checkout_Blocks::get_instance();
             HDDTS_Checkout_Classic::get_instance();
+            add_action('woocommerce_order_status_processing', array($this, 'record_first_success'), 10, 2);
+            add_action('woocommerce_order_status_completed', array($this, 'record_first_success'), 10, 2);
+        }
+    }
+
+    /** Remembers that an order has carried a delivery date; stays on this site. */
+    public function record_first_success($order_id, $order)
+    {
+        if ($order && !get_option('hddts_first_success') && $order->get_meta('_wc_other/' . HDDTS_Checkout_Blocks::DATE_FIELD_ID)) {
+            update_option('hddts_first_success', time(), false);
         }
     }
 
